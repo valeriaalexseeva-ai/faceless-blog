@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Блог без лица — план продвижения и монетизации</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #fffaf9;
+      --surface:   #fff4f3;
+      --rose:      #c96070;
+      --rose-soft: #e8919f;
+      --rose-pale: #f9e4e7;
+      --text:      #2c1a1a;
+      --muted:     #7a5a5a;
+      --border:    #f0cfd3;
+      --max-w:     680px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 17px;
+      line-height: 1.75;
+    }
+
+    /* ── LAYOUT ─────────────────────────────── */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ── HERO ───────────────────────────────── */
+    .hero {
+      padding: 72px 0 56px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: var(--rose-pale);
+      color: var(--rose);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 99px;
+      margin-bottom: 28px;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--text);
+      margin-bottom: 20px;
+      max-width: 560px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 420px;
+      margin: 0 auto 36px;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      background: var(--rose);
+      color: #fff;
+      text-decoration: none;
+      padding: 16px 40px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: .02em;
+      transition: background .2s, transform .15s;
+    }
+    .hero-cta:hover { background: #b3515f; transform: translateY(-1px); }
+
+    .hero-proof {
+      margin-top: 28px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* ── ARTICLE BODY ───────────────────────── */
+    .article {
+      padding: 60px 0 80px;
+    }
+
+    .article p {
+      margin-bottom: 20px;
+      color: #3a2222;
+    }
+
+    .article h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.5rem, 3.5vw, 2rem);
+      font-weight: 600;
+      color: var(--text);
+      margin: 56px 0 20px;
+      line-height: 1.25;
+    }
+
+    .article h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.2rem, 3vw, 1.55rem);
+      font-weight: 600;
+      color: var(--text);
+      margin: 44px 0 16px;
+      line-height: 1.3;
+    }
+
+    /* ── INTRO STATS GRID ───────────────────── */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 32px 0;
+    }
+    .stats-grid img {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    /* ── RESULTS SHOWCASE ───────────────────── */
+    .results-showcase {
+      margin: 36px 0 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 16px;
+    }
+    .results-showcase .rc:nth-child(3) {
+      grid-column: 1 / -1;
+    }
+    .rc {
+      border-radius: 18px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 4px 28px rgba(180,100,110,.13), 0 1px 4px rgba(180,100,110,.07);
+      transition: transform .25s, box-shadow .25s;
+      position: relative;
+    }
+    .rc:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 40px rgba(180,100,110,.18), 0 2px 6px rgba(180,100,110,.08);
+    }
+    .rc img {
+      width: 100%;
+      display: block;
+    }
+    .rc-label {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(255,255,255,.88);
+      backdrop-filter: blur(8px);
+      border-radius: 99px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--rose);
+      letter-spacing: .02em;
+    }
+    .results-showcase .rc:nth-child(3) img {
+      width: 100%;
+    }
+
+    /* ── ARTICLE IMAGES ─────────────────────── */
+    .article-img {
+      margin: 32px 0;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .article-img img {
+      width: 100%;
+      display: block;
+    }
+    .article-img figcaption {
+      background: var(--surface);
+      padding: 10px 16px;
+      font-size: 13px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    .img-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 32px 0;
+    }
+    .img-pair figure {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .img-pair img { width: 100%; display: block; }
+    .img-pair figcaption {
+      background: var(--surface);
+      padding: 8px 12px;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── MYTH CARDS ─────────────────────────── */
+    .myth {
+      background: var(--surface);
+      border-left: 3px solid var(--rose-soft);
+      border-radius: 0 12px 12px 0;
+      padding: 24px 28px;
+      margin: 36px 0;
+    }
+    .myth-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 10px;
+    }
+    .myth h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin: 0 0 12px;
+      color: var(--text);
+    }
+    .myth p { margin: 0; color: #3a2222; }
+
+    /* ── CHECKLIST ──────────────────────────── */
+    .checklist {
+      list-style: none;
+      margin: 20px 0;
+      padding: 0;
+    }
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 10px;
+      color: #3a2222;
+    }
+    .checklist li::before {
+      content: '—';
+      color: var(--rose-soft);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* ── STEPS ──────────────────────────────── */
+    .steps { margin: 32px 0; }
+    .step {
+      display: flex;
+      gap: 20px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .step:last-child { border-bottom: none; }
+    .step-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--rose-pale);
+      color: var(--rose);
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .step-body h4 {
+      font-weight: 600;
+      font-size: 15px;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+    .step-body p { margin: 0; font-size: 15px; color: #4a2f2f; }
+
+    /* ── HIGHLIGHT BOX ──────────────────────── */
+    .highlight {
+      background: var(--rose-pale);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin: 36px 0;
+      font-size: 15px;
+      color: #4a2020;
+      line-height: 1.7;
+    }
+
+    /* ── MONEY CALLOUT ──────────────────────── */
+    .money-callout {
+      background: var(--text);
+      color: #ffe4e8;
+      border-radius: 12px;
+      padding: 28px 32px;
+      margin: 40px 0;
+      text-align: center;
+    }
+    .money-callout .big-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      font-weight: 600;
+      color: #fff;
+      display: block;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .money-callout p { margin: 0; font-size: 14px; opacity: .7; }
+
+    /* ── MODULES ────────────────────────────── */
+    .modules { margin: 32px 0; }
+    .module {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .module:last-child { border-bottom: none; }
+    .module-icon { font-size: 22px; flex-shrink: 0; margin-top: 2px; }
+    .module-body h4 { font-weight: 600; font-size: 15px; margin-bottom: 4px; color: var(--text); }
+    .module-body p { margin: 0; font-size: 14px; color: var(--muted); }
+
+    /* ── PRICING ────────────────────────────── */
+    .pricing-section {
+      background: var(--surface);
+      padding: 64px 0;
+      margin: 60px 0 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .pricing-section h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .pricing-section .pricing-sub {
+      text-align: center;
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 40px;
+    }
+
+    .pricing-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .plan {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 24px 32px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .plan.featured {
+      border-color: var(--rose-soft);
+      box-shadow: 0 0 0 2px var(--rose-soft);
+    }
+    .plan-badge {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--rose);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+    .plan-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .plan-price {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--rose);
+      line-height: 1;
+      margin-bottom: 20px;
+    }
+    .plan-price span {
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--muted);
+    }
+    .plan-features {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 28px;
+      flex: 1;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .plan-features li {
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+    .plan-features li::before { content: '✓'; color: var(--rose); font-weight: 700; flex-shrink: 0; }
+    .plan-btn {
+      display: block;
+      text-align: center;
+      padding: 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      transition: all .2s;
+    }
+    .plan.featured .plan-btn {
+      background: var(--rose);
+      color: #fff;
+    }
+    .plan.featured .plan-btn:hover { background: #b3515f; }
+    .plan:not(.featured) .plan-btn {
+      background: var(--rose-pale);
+      color: var(--rose);
+    }
+    .plan:not(.featured) .plan-btn:hover { background: #f5cdd3; }
+
+    /* ── PRICING TABLE ──────────────────────── */
+    .pricing-table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 20px;
+      box-shadow: 0 2px 24px rgba(180,100,110,.10), 0 0 0 1px var(--border);
+    }
+    .pricing-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+      background: var(--bg);
+    }
+
+    /* header */
+    .pricing-table thead th {
+      padding: 28px 20px 22px;
+      text-align: center;
+      border-bottom: 2px solid var(--border);
+      vertical-align: bottom;
+    }
+    .pricing-table thead th:first-child {
+      text-align: left;
+      width: 42%;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: .95rem;
+      font-weight: 500;
+      color: var(--muted);
+      padding-left: 24px;
+    }
+    .pricing-table .col-hit {
+      background: #f2f5ff;
+    }
+    .pricing-table thead .col-hit {
+      border-bottom-color: #c5cef5;
+    }
+
+    /* body rows */
+    .pricing-table tbody td {
+      padding: 13px 20px;
+      text-align: center;
+      font-size: 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    .pricing-table tbody td:first-child {
+      text-align: left;
+      color: #3a2222;
+      padding-left: 24px;
+      line-height: 1.45;
+    }
+    .pricing-table tbody tr:hover td { background: #fff5f5; }
+    .pricing-table tbody tr:hover td.col-hit { background: #eaeefd; }
+
+    /* footer row */
+    .pricing-table tfoot td {
+      padding: 24px 20px 28px;
+      text-align: center;
+      border-top: 2px solid var(--border);
+      background: var(--surface);
+      vertical-align: top;
+    }
+    .pricing-table tfoot td:first-child {
+      text-align: left;
+      padding-left: 24px;
+      font-size: 13px;
+      color: var(--muted);
+      vertical-align: middle;
+    }
+    .pricing-table tfoot .col-hit {
+      background: #e8edff;
+      border-top-color: #c5cef5;
+    }
+
+    /* plan header elements */
+    .pt-plan-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text);
+      display: block;
+      margin-bottom: 2px;
+    }
+    .pt-hit-badge {
+      display: inline-block;
+      background: var(--rose);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 3px 11px;
+      border-radius: 99px;
+      margin-bottom: 6px;
+    }
+
+    /* footer price elements */
+    .pt-old-price {
+      display: block;
+      text-decoration: line-through;
+      color: #b09090;
+      font-size: 13px;
+      margin-bottom: 3px;
+    }
+    .pt-price {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--rose);
+      line-height: 1;
+      margin-bottom: 14px;
+    }
+    .col-hit .pt-price { color: #3a5ab8; }
+
+    .pt-btn {
+      display: inline-block;
+      padding: 11px 22px;
+      border-radius: 9px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all .2s;
+      white-space: nowrap;
+    }
+    .pt-btn-default { background: var(--rose-pale); color: var(--rose); }
+    .pt-btn-default:hover { background: #f5cdd3; transform: translateY(-1px); }
+    .pt-btn-hit { background: var(--rose); color: #fff; }
+    .pt-btn-hit:hover { background: #b3515f; transform: translateY(-1px); }
+
+    /* check / dash */
+    .pt-check {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px; height: 24px;
+      background: #e8f5eb;
+      border-radius: 50%;
+      color: #2d7a3a;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .pt-dash {
+      display: inline-block;
+      color: #d4b8bb;
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    /* ── FINAL CTA ──────────────────────────── */
+    .final-cta {
+      padding: 72px 0;
+      text-align: center;
+    }
+    .final-cta h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .final-cta p {
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 440px;
+      margin: 0 auto 32px;
+    }
+
+    /* ── STICKY BAR ─────────────────────────── */
+    .sticky-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 250, 249, .95);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      z-index: 100;
+    }
+    .sticky-bar p {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0;
+    }
+    .sticky-bar strong { color: var(--text); }
+    .sticky-btn {
+      flex-shrink: 0;
+      background: var(--rose);
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 24px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background .2s;
+      white-space: nowrap;
+    }
+    .sticky-btn:hover { background: #b3515f; }
+
+    /* ── DIVIDER ────────────────────────────── */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 48px 0;
+    }
+
+    /* ── FOOTER ─────────────────────────────── */
+    footer {
+      text-align: center;
+      padding: 24px;
+      font-size: 13px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-bottom: 80px;
+    }
+    footer a { color: var(--rose); text-decoration: none; }
+
+    /* ── RESPONSIVE ─────────────────────────── */
+    @media (max-width: 520px) {
+      .stats-grid { grid-template-columns: 1fr; }
+      .results-showcase { grid-template-columns: 1fr; }
+      .results-showcase .rc:nth-child(3) { grid-column: auto; }
+      .img-pair { grid-template-columns: 1fr; }
+      .pricing-cards { grid-template-columns: 1fr; }
+      .sticky-bar p { display: none; }
+      .hero { padding: 48px 0 40px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="container">
+    <div class="hero-tag">Гайд</div>
+    <h1>План продвижения и монетизации блога без съёмок себя и разговорных Reels</h1>
+    <p class="hero-sub">Через 7 минут ты поймёшь, как устроена вся схема и как зарабатывать на контенте, не показывая лицо</p>
+    <a href="#pricing" class="hero-cta">Хочу начать →</a>
+    <p class="hero-proof">Оплата разовая · Доступ навсегда · Открывается сразу</p>
+  </div>
+</div>
+
+<!-- ARTICLE -->
+<div class="article">
+  <div class="container">
+
+    <!-- Intro -->
+    <p>Привет! Меня зовут Лера и я владелец сообществ на более 400+ тыс подписчиков. С нуля создала их и вывела на монетизацию — и в этой статье я поделюсь с тобой пошаговым планом создания и развития сообществ без лица.</p>
+
+    <h3>Мои результаты благодаря этой стратегии</h3>
+
+    <div class="results-showcase">
+      <div class="rc">
+        <span class="rc-label">Мои аккаунты</span>
+        <img src="https://img4.teletype.in/files/bc/ae/bcaee3ea-82df-41e0-853d-59ab1866a077.png" alt="Результат аккаунта 1" loading="lazy" />
+      </div>
+      <div class="rc">
+        <span class="rc-label">Мои аккаунты</span>
+        <img src="https://img4.teletype.in/files/3d/5d/3d5d496f-d6bd-4b88-b24c-5338ca274b93.png" alt="Результат аккаунта 2" loading="lazy" />
+      </div>
+      <div class="rc">
+        <span class="rc-label">Мои аккаунты</span>
+        <img src="https://img1.teletype.in/files/0e/40/0e400210-2cb7-4c8a-a95b-64ffb3dcbd6b.png" alt="Результат аккаунта 3" loading="lazy" />
+      </div>
+    </div>
+
+    <p>Чтобы начать зарабатывать на блоге, тебе не нужно:</p>
+
+    <ul class="checklist">
+      <li>показывать лицо</li>
+      <li>говорить на камеру</li>
+      <li>быть экспертом хоть в чём-то</li>
+      <li>иметь подписчиков</li>
+    </ul>
+
+    <p>Нужен телефон, интернет и 30 минут в день. Всё остальное за тебя делают нейросети и готовая система.</p>
+
+    <hr class="divider" />
+
+    <h2>Если ты это читаешь, то у тебя наверняка было так</h2>
+
+    <p>Возможно, ты уже пробовала начать вести блог, но всё не получалось. Может, завела аккаунт. Может, даже сняла пару роликов. Сидела вечером, придумывала, что снять. Переписывала текст по десять раз. Тратила пару часов, выложила и получила нулевой результат. Это убивало всю мотивацию и дальше дело не продвигалось.</p>
+
+    <p>А может ты давно поглядываешь в эту сторону. Видишь чужие блоги и где-то внутри щёлкает: «я бы тоже так хотела».</p>
+
+    <p>Но каждый раз что-то останавливает. То «я же не эксперт», то «надо лицо показывать, а я не хочу», то «наверное, это уже все заняли», то просто «начну с понедельника». И понедельник всё не наступает.</p>
+
+    <p>Если тебе это знакомо, тогда у меня для тебя хорошая новость: дело не в тебе и не в таланте. Дело в убеждениях, которые держат тебя на месте. Сейчас разберём каждое.</p>
+
+    <hr class="divider" />
+
+    <h2>Три мифа, которые мешают начать</h2>
+
+    <div class="myth">
+      <div class="myth-label">Миф №1</div>
+      <h3>«Сначала надо стать экспертом и набраться смелости»</h3>
+      <p>Звучит знакомо: вот наберусь знаний, вот появится уверенность, вот разберусь до конца и тогда начну. Только этот момент не наступает. Так можно собираться годами и не сдвинуться.</p>
+      <p style="margin-top:12px;">А правда вот в чём: ты начинаешь не с того, что становишься экспертом. Ты просто берёшь рабочую систему и внедряешь её — по готовым шаблонам и промтам, которые делаются буквально за 15 минут в день.</p>
+    </div>
+
+    <div class="myth">
+      <div class="myth-label">Миф №2</div>
+      <h3>Пытаешься сделать всё «идеально» и выкладываешь раз в неделю</h3>
+      <p>Большинство думает так: «Сейчас сделаю один пост/рилс, но ИДЕАЛЬНЫЙ ролик, и он точно залетит». Тратят на него полдня, выкладывают и… тишина.</p>
+      <p style="margin-top:12px;">А алгоритмам нужно ровно обратное. Они продвигают тех, кто публикует много. Площадке выгодно показывать активных авторов: они удерживают людей в приложении. Чем больше выкладываешь, тем чаще тебя показывают. Простая математика.</p>
+    </div>
+
+    <div class="myth">
+      <div class="myth-label">Миф №3</div>
+      <h3>Думаешь, что нужно светить лицом и иметь дорогую камеру</h3>
+      <p>Поэтому «Сначала похудею / сделаю ремонт / куплю кольцевую лампу / наберусь смелости — потом начну». Так старт откладывается навсегда.</p>
+      <p style="margin-top:12px;">Но истина в том, что такой контент создаётся с помощью нейросетей — без камеры и студии. Берётся клип, на него накладывается текст, людей цепляет смысл и эмоция. И такие аккаунты собирают по 500 тысяч и по миллиону просмотров. Чтобы писать тексты, не надо быть экспертом. Всё делает за тебя ChatGPT.</p>
+    </div>
+
+    <div class="stats-grid" style="grid-template-columns:1fr 1fr;">
+      <img src="https://img4.teletype.in/files/3f/e9/3fe965da-24ea-4042-beee-16aa7e442bd3.png" alt="Пример faceless-контента" loading="lazy" />
+      <img src="https://img4.teletype.in/files/f1/85/f18517b3-2bf2-40ad-9624-cc7a30b460c0.png" alt="Пример faceless-аккаунта" loading="lazy" />
+    </div>
+
+    <div class="highlight">
+      <strong>Поэтому не нужно ждать вдохновения.</strong> Вдохновение приходит раз в месяц, а деньги хочется каждый.<br /><br />
+      Нужна система, которая работает независимо от настроения, занятости и того, выспалась ты или нет. Ты не становишься «блогером». Ты собираешь маленькую машину, которая каждый день превращает внимание в деньги.
+    </div>
+
+    <hr class="divider" />
+
+    <h2>Как устроена система</h2>
+
+    <p>Никакой магии. Faceless-блог, который приносит деньги, собирается из нескольких шагов.</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h4>Выбери тему</h4>
+          <p>Есть тысячи тем, которые работают: мотивация, психология, отношения и т.д. Их миллион — это самый простой этап, с которого всё начинается.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h4>Выбери формат</h4>
+          <p><strong>Полностью faceless</strong> — автор не показывает себя, акцент на контенте. Самый простой формат, запускается с нуля за 1 день.<br />
+          <strong>Без разговорных reels</strong> — видеоконтент с тобой, но без «говорящей головы».<br />
+          <strong>Гибридный</strong> — обычный блог с добавлением faceless-контента.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h4>Оформи упаковку профиля</h4>
+          <p>Упаковка — это оформление аккаунта, которое формирует первое впечатление. Включает: имя, аватар, шапку профиля, хайлайтсы, визуальный стиль. Даже самый полезный контент не сработает, если профиль выглядит непрофессионально.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <h4>Сфокусируйся на контенте</h4>
+          <p>Сегодня пока ещё можно абсолютно бесплатно набирать аудиторию, если понимать как правильно это делать. <strong>За 1 час можно сделать 10 единиц контента</strong> — берёшь пост, который сгенерировал ChatGPT, и выкладываешь.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-body">
+          <h4>Создавай вирусный контент</h4>
+          <p>Используй триггерные и вовлекающие заголовки, хуки — они удерживают человека и дают охваты.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">6</div>
+        <div class="step-body">
+          <h4>Настрой алгоритмы</h4>
+          <p>Чтобы твой контент залетал в рекомендации. Многие эксперты тратят силы на съёмку видео, хотя первое, с чего нужно начинать — настроить алгоритмы.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">7</div>
+        <div class="step-body">
+          <h4>Определись с визуалом</h4>
+          <p>Аудитория запомнит твой блог, если у него будет чёткая визуальная концепция. Стильное оформление создаёт впечатление профессионала.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">8</div>
+        <div class="step-body">
+          <h4>Внедри автоматизацию</h4>
+          <p>Настрой продающие воронки, чат-боты и платёжную систему — чтобы продажи шли на автопилоте.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">9</div>
+        <div class="step-body">
+          <h4>Используй ИИ</h4>
+          <p>С помощью рабочих промтов — <strong>за 1 минуту 50–100 триггерных заголовков</strong>, за 15 минут 15 текстов. Контент-план на месяц из 100 роликов — за 5–10 минут.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">10</div>
+        <div class="step-body">
+          <h4>Монетизация</h4>
+          <p>Выбери, на чём будешь зарабатывать. Способов три — разберём каждый ниже.</p>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider" />
+
+    <h2>Три способа зарабатывать</h2>
+
+    <h3>1. Свой мини-продукт</h3>
+    <p>Гайд, чек-лист или мини-курс за 449–2490 рублей. Как это работает: контент собирает охват → человек кликает по ссылке или пишет кодовое слово → попадает в воронку → покупает твой продукт. Один раз собрала — продаётся само, пока ты в зале или на маникюре.</p>
+
+    <div class="img-pair">
+      <figure>
+        <img src="https://img3.teletype.in/files/20/23/20230a1f-4d49-4609-85f9-5d70db2aa138.png" alt="Кодовое слово в ролике" loading="lazy" />
+        <figcaption>Выкладываешь ролик и пишешь призыв оставить кодовое слово</figcaption>
+      </figure>
+      <figure>
+        <img src="https://img2.teletype.in/files/db/f7/dbf7f0b6-2855-4b7d-81b9-7f85670fc081.png" alt="Воронка с кодовым словом" loading="lazy" />
+        <figcaption>Люди пишут кодовое слово в комментариях и попадают в воронку</figcaption>
+      </figure>
+    </div>
+
+    <figure class="article-img">
+      <img src="https://img4.teletype.in/files/72/4d/724d4e77-0fad-4410-9711-a181838d95a2.png" alt="Скрины оплат" loading="lazy" />
+      <figcaption>Скрины оплат за один день — это чья-то дневная зарплата, которая упала, пока ты занималась своими делами</figcaption>
+    </figure>
+
+    <p>И главное: всё это — с одного сообщества. А блог без лица легко собрать не один. Два, три, пять аккаунтов в разных нишах — и каждый из них приносит по этой же схеме. Доход просто умножается, а времени уходит всё те же 30 минут в день, без отрыва от работы.</p>
+
+    <p>Но есть пример, от которого у меня просто глаз дёргается… Есть аккаунт в теме «Бизнес и саморазвитие». Ролики набирают миллионные просмотры. Видео залетает само, без рекламы.</p>
+
+    <figure class="article-img">
+      <img src="https://img2.teletype.in/files/dc/f0/dcf06f9a-1df8-4db9-b808-dfd3a53b4fde.png" alt="Аккаунт с миллионными просмотрами" loading="lazy" />
+    </figure>
+
+    <p>А в шапке профиля и под роликами — пусто. Вообще ноль. Ни ссылки, ни продукта. Мёртво.</p>
+
+    <figure class="article-img">
+      <img src="https://img1.teletype.in/files/c0/4d/c04dc628-0564-4402-8977-4ccdb3c30ef8.png" alt="Пустой профиль без монетизации" loading="lazy" />
+    </figure>
+
+    <p>Давай посчитаем, что это значит в деньгах. Берём самый минимум — конверсия 0,5%, это даже не целевое видео. 0,5% от 500 тысяч просмотров — 2 500 человек. Если бы был продукт за 990 рублей со ссылкой под роликом — автор заработал бы:</p>
+
+    <div class="money-callout">
+      <span class="big-num">2 475 000 ₽</span>
+      <p>с одного видео &middot; за 10 минут работы &middot; мимо</p>
+    </div>
+
+    <p>Что можно было бы купить себе с одного такого видео? Ну... примерно вот это:</p>
+
+    <figure class="article-img">
+      <img src="https://img4.teletype.in/files/3e/e4/3ee4aedf-917e-459d-a4e6-1ebb1dcb1963.png" alt="Что можно купить с 2.5М рублей" loading="lazy" />
+    </figure>
+
+    <p>А если бы продукт стоил не 990, а 3 000–5 000? А если бы ещё был флагман за 30–70 тысяч? Страшно считать, если честно. Ролик сложный? Нет. Сделать такое можно за 10–15 минут. Но ссылки не было. Продукта не было. Деньги — мимо.</p>
+
+    <h3>2. Реклама и бартеры</h3>
+    <p>Когда у аккаунта есть охваты, рекламодатели приходят сами и пишут тебе, что хотят купить рекламу. Никого искать не надо. Люди пишут тебе сами.</p>
+
+    <div class="img-pair">
+      <figure>
+        <img src="https://img3.teletype.in/files/e9/83/e983a0b0-9756-4ead-bcad-d1e05a242b50.png" alt="Прямые запросы от рекламодателей" loading="lazy" />
+        <figcaption>Прямые запросы</figcaption>
+      </figure>
+      <figure>
+        <img src="https://img3.teletype.in/files/29/be/29be3066-e0a9-4511-a753-77bcb1176905.png" alt="Автоматическая реклама ВК" loading="lazy" />
+        <figcaption>Автоматическая реклама в ВК</figcaption>
+      </figure>
+    </div>
+
+    <p>Так же могут присылать бартер — отдают товар или услугу за упоминание. Ты ничего не ищешь, заявки падают в директ.</p>
+
+    <figure class="article-img">
+      <img src="https://img1.teletype.in/files/01/a8/01a81944-d02d-4602-b768-e48e389fafc7.png" alt="Бартер предложения" loading="lazy" />
+    </figure>
+
+    <h3>3. Продажа аккаунта как актива</h3>
+    <p>Блог без лица не привязан к твоей личности, поэтому его можно продать как бизнес. Я так продала аккаунт на 10 тысяч подписчиков за 90 000 рублей: выложила объявление в группе по купле-продаже сообществ — нашёлся покупатель, которому нужна была готовая аудитория. Очень много людей, которые прямо сейчас ищут тематические сообщества для покупки. Это ценный актив.</p>
+
+    <figure class="article-img">
+      <img src="скрин.png" alt="Купля-продажа аккаунтов" loading="lazy" />
+    </figure>
+
+    <p>Поэтому способов монетизации много! Выбираешь для себя комфортный и действуй!</p>
+
+    <hr class="divider" />
+
+    <h2>Что внутри программы</h2>
+
+    <p>Этот гайд — основа. Полную систему с промтами, примерами роликов, настройкой воронки и всем-всем-всем, чтобы быстро стартануть, я собрала в отдельной программе. Без воды и пустых мотиваций. Только механика: делай раз, делай два, получай результат.</p>
+
+    <div class="modules">
+      <div class="module">
+        <div class="module-icon">⚙️</div>
+        <div class="module-body">
+          <h4>Настройка профиля и алгоритмов</h4>
+          <p>Создаём и упаковываем твой новый аккаунт с нуля и настраиваем алгоритмы так, чтобы ролики залетали, а не тонули в ленте.</p>
+        </div>
+      </div>
+      <div class="module">
+        <div class="module-icon">🚀</div>
+        <div class="module-body">
+          <h4>ИИ-конвейер контента</h4>
+          <p>Как делать контент за 10 минут по готовым шаблонам. Час работы — контент на неделю. Остальные дни свободны.</p>
+        </div>
+      </div>
+      <div class="module">
+        <div class="module-icon">🧠</div>
+        <div class="module-body">
+          <h4>Мои промты и формулы заголовков</h4>
+          <p>Личные нейронастройки для рилс и постов, которые пишут сценарии за тебя, и формулы хуков, что держат до конца.</p>
+        </div>
+      </div>
+      <div class="module">
+        <div class="module-icon">🔥</div>
+        <div class="module-body">
+          <h4>Связка «контент + воронка»</h4>
+          <p>Как тянуть массовый трафик и конвертировать его в подписчиков и покупателей через контент.</p>
+        </div>
+      </div>
+      <div class="module">
+        <div class="module-icon">💸</div>
+        <div class="module-body">
+          <h4>Техчасть под ключ</h4>
+          <p>Автоворонка и приём платежей, чтобы деньги приходили на автомате, даже когда ты спишь. Плюс быстрый монтаж в Inshot.</p>
+        </div>
+      </div>
+      <div class="module">
+        <div class="module-icon">🎁</div>
+        <div class="module-body">
+          <h4>Бонус</h4>
+          <p>Набор готовых промтов и доступ навсегда — все обновления курса твои.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- PRICING -->
+<div class="pricing-section" id="pricing">
+  <div class="container">
+    <h2>Выбирай подходящий тариф</h2>
+    <p class="pricing-sub">Оплата разовая · Доступ немедленный · Материалы открываются сразу</p>
+
+    <div class="pricing-table-wrap">
+      <table class="pricing-table">
+        <thead>
+          <tr>
+            <th>Что входит</th>
+            <th><span class="pt-plan-name">Первые шаги</span></th>
+            <th class="col-hit">
+              <span class="pt-hit-badge">Хит</span>
+              <span class="pt-plan-name">Большая игра</span>
+            </th>
+            <th><span class="pt-plan-name">С личным созвоном</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Профиль, который сам приводит клиентов — упакуем за вечер</td>
+            <td><span class="pt-check">✓</span></td>
+            <td class="col-hit"><span class="pt-check">✓</span></td>
+            <td><span class="pt-check">✓</span></td>
+          </tr>
+          <tr>
+            <td>Настройка алгоритмов, чтобы ролики залетали</td>
+            <td><span class="pt-check">✓</span></td>
+            <td class="col-hit"><span class="pt-check">✓</span></td>
+            <td><span class="pt-check">✓</span></td>
+          </tr>
+          <tr>
+            <td>Контент за 10 минут в день по готовым шаблонам</td>
+            <td><span class="pt-check">✓</span></td>
+            <td class="col-hit"><span class="pt-check">✓</span></td>
+            <td><span class="pt-check">✓</span></td>
+          </tr>
+          <tr>
+            <td>Заголовки, на которые невозможно не кликнуть</td>
+            <td><span class="pt-check">✓</span></td>
+            <td class="col-hit"><span class="pt-check">✓</span></td>
+            <td><span class="pt-check">✓</span></td>
+          </tr>
+          <tr>
+            <td>Готовые примеры роликов, принёсших тысячи подписчиков</td>
+            <td><span class="pt-dash">—</span></td>
+            <td class="col-hit"><span class="pt-check">✓</span></td>
+            <td><span class="pt-check">✓</span></td>
+          </tr>
+          <tr>
+            <td>Мои промты — пишут хук, текст и описание за тебя</td>
+            <td><span class="pt-dash">—</span></td>
+            <td class="col-hit"><span class="pt-check">✓</span></td>
+            <td><span class="pt-check">✓</span></td>
+          </tr>
+          <tr>
+            <td>Автоворонка и приём платежей — деньги, пока ты спишь</td>
+            <td><span class="pt-dash">—</span></td>
+            <td class="col-hit"><span class="pt-check">✓</span></td>
+            <td><span class="pt-check">✓</span></td>
+          </tr>
+          <tr>
+            <td>Монтаж в Inshot за пару минут, без сложных программ</td>
+            <td><span class="pt-dash">—</span></td>
+            <td class="col-hit"><span class="pt-check">✓</span></td>
+            <td><span class="pt-check">✓</span></td>
+          </tr>
+          <tr>
+            <td>Как превратить аудиторию в стабильный доход</td>
+            <td><span class="pt-dash">—</span></td>
+            <td class="col-hit"><span class="pt-check">✓</span></td>
+            <td><span class="pt-check">✓</span></td>
+          </tr>
+          <tr>
+            <td>Личный созвон-разбор твоего блога со мной один на один</td>
+            <td><span class="pt-dash">—</span></td>
+            <td class="col-hit"><span class="pt-dash">—</span></td>
+            <td><span class="pt-check">✓</span></td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td>Оплата разовая · доступ навсегда</td>
+            <td>
+              <span class="pt-old-price">10 000 ₽</span>
+              <span class="pt-price">1 690 ₽</span>
+              <a href="https://payform.ru/4abFLls/" class="pt-btn pt-btn-default" target="_blank" rel="noopener">Выбрать</a>
+            </td>
+            <td class="col-hit">
+              <span class="pt-old-price">30 000 ₽</span>
+              <span class="pt-price">3 790 ₽</span>
+              <a href="https://payform.ru/57bFLkc/" class="pt-btn pt-btn-hit" target="_blank" rel="noopener">Выбрать</a>
+            </td>
+            <td>
+              <span class="pt-old-price">40 000 ₽</span>
+              <span class="pt-price">9 999 ₽</span>
+              <a href="https://payform.ru/t1bFLiu/" class="pt-btn pt-btn-default" target="_blank" rel="noopener">Выбрать</a>
+            </td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- FINAL CTA -->
+<div class="final-cta">
+  <div class="container">
+    <h2>Первый профиль можно собрать уже сегодня вечером</h2>
+    <p>Это меньше, чем маникюр с покрытием и кофе по дороге домой. Только маникюр облезет через две недели, а система останется.</p>
+
+    <p style="color:var(--muted); font-size:15px; max-width:440px; margin:0 auto 16px;">
+      Пока одни бесконечно листают чужой контент, другие за это же время собирают свой — тот, что завтра приведёт им подписчиков и первые деньги.
+    </p>
+
+    <a href="#pricing" class="hero-cta">Выбрать тариф →</a>
+
+    <p style="margin-top:20px; font-size:14px; color:var(--muted);">
+      Есть вопросы? Напиши в сообщества: <a href="https://vk.com/loveeyoou6" target="_blank" rel="noopener" style="color:var(--rose);">vk.com/loveeyoou6</a>
+    </p>
+  </div>
+</div>
+
+<footer>
+  <p>© 2025 &nbsp;·&nbsp; <a href="https://vk.com/loveeyoou6" target="_blank" rel="noopener">ВКонтакте</a></p>
+</footer>
+
+<!-- STICKY BAR -->
+<div class="sticky-bar">
+  <p><strong>Блог без лица</strong> — доступ навсегда от 1 690 ₽</p>
+  <a href="#pricing" class="sticky-btn">Начать →</a>
+</div>
+
+</body>
+</html>
